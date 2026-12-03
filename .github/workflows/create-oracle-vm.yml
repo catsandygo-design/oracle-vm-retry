@@ -26,7 +26,7 @@ jobs:
           COMPARTMENT_OCID: ${{ vars.OCI_COMPARTMENT_OCID }}
           SUBNET_OCID: ${{ vars.OCI_SUBNET_OCID }}
           REGION: ${{ vars.OCI_REGION }}
-          IMAGE_OCID: ${{ env.RESOLVED_IMAGE_OCID }}
+          IMAGE_OCID: ${{ vars.OCI_UBUNTU_ARM_IMAGE_OCID }}
           SSH_PUBLIC_KEY: ${{ vars.OCI_SSH_PUBLIC_KEY }}
           OCI_CONFIG_CONTENT: ${{ secrets.OCI_CONFIG_CONTENT }}
           OCI_PRIVATE_KEY_PEM: ${{ secrets.OCI_PRIVATE_KEY_PEM }}
@@ -199,7 +199,7 @@ jobs:
         env:
           COMPARTMENT_OCID: ${{ vars.OCI_COMPARTMENT_OCID }}
           SUBNET_OCID: ${{ vars.OCI_SUBNET_OCID }}
-          IMAGE_OCID: ${{ vars.OCI_UBUNTU_ARM_IMAGE_OCID }}
+          IMAGE_OCID: ${{ env.RESOLVED_IMAGE_OCID }}
           SSH_PUBLIC_KEY: ${{ vars.OCI_SSH_PUBLIC_KEY }}
         run: |
           set -euo pipefail
